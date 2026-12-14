@@ -1,12 +1,12 @@
 import os
 
 TEXT = """LOCK PIPPA:9yo,round freckled face,amber eyes,black bob+red bow,mustard overalls/teal tee/brown boots,4-head tall,#F2B705/#0E7C7B/#C1272D.
-1 REF:front/side/back,6 expressions,4 poses,hands on white;pick hero,upscale,crop face/body/outfit refs.Paste anchors verbatim—never paraphrase.
-2 SHOT:[anchors]+[1 action/emotion,3-5s]+[CU/MS/WS,35mm,eye-level]+[place/time]+[soft key,5600K]+[flat 2D storybook] Neg:extra fingers,face/outfit change,new character,text,morph.
-3 CONTINUITY:same model+seed,ref wt .75-.9,face LoRA/adapter if avail.;next first frame=prev last;lock wardrobe/props/bg;storyboard first;regen drift.
-4 SOUND:1 voice—bright girl,slight lisp,150wpm—same TTS/clone;dialogue first,animate to audio,lip-sync pass;ambience -24dB,music -18dB ducked,SFX on beats.
-5 QC:upscale 2x 1080x1920,interpolate 24fps,deflicker/denoise,fix hands/eyes;H.264 CRF18,AAC192k,-14 LUFS.
-FIX drift:↑ref,shorten.Outfit:add ref+colors.Lips:re-time,regen mouth.Flicker:↓motion,deflicker."""
+1 REF:front/side/back,6 expressions,4 poses,hands on white;upscale hero,crop face/body/outfit refs.Paste anchors verbatim,never paraphrase.
+2 SHOT:[anchors]+[1 action/emotion,3-5s]+[CU/MS/WS,35mm,eye-level]+[place/time,soft key 5600K,flat 2D storybook] Neg:extra fingers,face/outfit change,new character,text,morph.
+3 CONTINUITY:same model/seed,ref .75-.9,face LoRA if avail.;next 1st frame=prev last;lock wardrobe/prop hand+size,bg plate reused;storyboard first;regen if face >5% off ref.
+4 SOUND:1 voice:bright girl,slight lisp,150wpm,same TTS/clone;record dialogue first,animate to it,lip-sync pass(≤80ms offset,lips shut on M/B/P);ambience-24dB,music-18dB ducked,SFX on beats.
+5 QC:upscale2x 1080x1920,interp 24fps,deflicker/denoise,fix hands/eyes;H.264 CRF18,AAC192k,-14 LUFS.
+FIX drift:↑ref,shorten;outfit:+ref/colors;lips:re-time mouth;flicker:↓motion."""
 
 def main():
     try:
